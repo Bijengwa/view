@@ -279,7 +279,7 @@ class Accounting extends Admin_Controller
                 if (isset($_FILES["attachment_file"]) && !empty($_FILES['attachment_file']['name'])) {
                     $ext = pathinfo($_FILES["attachment_file"]["name"], PATHINFO_EXTENSION);
                     $file_name = $insert_id . '.' . $ext;
-                    move_uploaded_file($_FILES["attachment_file"]["tmp_name"], "./uploads/attachments/voucher/" . $file_name);
+                    upload_guard_move("attachment_file", "./uploads/attachments/voucher/" . $file_name, array('jpg', 'png', 'gif', 'webp', 'pdf', 'docx', 'xlsx', 'pptx', 'csv', 'txt'));
                     $this->db->where('id', $insert_id);
                     $this->db->update('transactions', array('attachments' => $file_name));
                 }

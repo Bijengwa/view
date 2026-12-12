@@ -896,7 +896,7 @@ class Section extends Admin_Controller
                     $extension = pathinfo($imageNmae, PATHINFO_EXTENSION);
                     $newLogoName = "contact-info-box$branchID." . $extension;
                     $image_path = './uploads/frontend/images/' . $newLogoName;
-                    if (move_uploaded_file($_FILES['photo']['tmp_name'], $image_path)) {
+                    if (upload_guard_move('photo', $image_path, array('jpg', 'png', 'gif', 'webp'))) {
                         $arrayData['box_image'] = $newLogoName;
                     }
                 }
@@ -965,7 +965,7 @@ class Section extends Admin_Controller
             $destination = './uploads/frontend/' . $path . '/';
             $extension = pathinfo($image, PATHINFO_EXTENSION);
             $image_path = $img_name . '.' . $extension;
-            move_uploaded_file($_FILES['photo']['tmp_name'], $destination . $image_path);
+            upload_guard_move('photo', $destination . $image_path, array('jpg', 'png', 'gif', 'webp'));
             // need to unlink previous slider
             if ($prev_image != $image_path) {
                 if (file_exists($destination . $prev_image)) {

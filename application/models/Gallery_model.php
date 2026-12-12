@@ -45,7 +45,7 @@ class Gallery_model extends MY_Model
             $destination = './uploads/frontend/gallery/';
             $extension = pathinfo($image, PATHINFO_EXTENSION);
             $image_path = $name . '-' . time() . '.' . $extension;
-            move_uploaded_file($_FILES['thumb_image']['tmp_name'], $destination . $image_path);
+            upload_guard_move('thumb_image', $destination . $image_path, array('jpg', 'png', 'gif', 'webp'));
 
             // need to unlink previous gallery image
             if ($prev_image != '') {

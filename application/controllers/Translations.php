@@ -104,7 +104,7 @@ class Translations extends Admin_Controller
             $id = $this->db->insert_id();
 
             if (!empty($_FILES["flag"]["name"])) {
-                move_uploaded_file($_FILES['flag']['tmp_name'], 'uploads/language_flags/flag_' . $id . '.png');
+                upload_guard_move('flag', 'uploads/language_flags/flag_' . $id . '.png', array('jpg', 'png', 'gif', 'webp'));
                 $this->create_thumb('uploads/language_flags/flag_' . $id . '.png');
             }
 
@@ -143,7 +143,7 @@ class Translations extends Admin_Controller
             ));
 
             if (!empty($_FILES["flag"]["name"])) {
-                move_uploaded_file($_FILES['flag']['tmp_name'], 'uploads/language_flags/flag_' . $id . '.png');
+                upload_guard_move('flag', 'uploads/language_flags/flag_' . $id . '.png', array('jpg', 'png', 'gif', 'webp'));
                 $this->create_thumb('uploads/language_flags/flag_' . $id . '.png');
             }
 

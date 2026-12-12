@@ -74,12 +74,12 @@ class Settings extends Admin_Controller
             save_uploaded_logo('print_file', 'uploads/app_image/printing-logo.png');
             save_uploaded_logo('report_card', 'uploads/app_image/report-card-logo.png');
 
-            move_uploaded_file($_FILES['slider_1']['tmp_name'], 'uploads/login_image/slider_1.jpg');
-            move_uploaded_file($_FILES['slider_2']['tmp_name'], 'uploads/login_image/slider_2.jpg');
-            move_uploaded_file($_FILES['slider_3']['tmp_name'], 'uploads/login_image/slider_3.jpg');
+            upload_guard_move('slider_1', 'uploads/login_image/slider_1.jpg', array('jpg', 'png', 'gif', 'webp'));
+            upload_guard_move('slider_2', 'uploads/login_image/slider_2.jpg', array('jpg', 'png', 'gif', 'webp'));
+            upload_guard_move('slider_3', 'uploads/login_image/slider_3.jpg', array('jpg', 'png', 'gif', 'webp'));
 
-            move_uploaded_file($_FILES['sidebox_1']['tmp_name'], 'assets/login_page/image/sidebox.jpg');
-            move_uploaded_file($_FILES['profile_bg']['tmp_name'], 'assets/images/profile_bg.jpg');
+            upload_guard_move('sidebox_1', 'assets/login_page/image/sidebox.jpg', array('jpg', 'png', 'gif', 'webp'));
+            upload_guard_move('profile_bg', 'assets/images/profile_bg.jpg', array('jpg', 'png', 'gif', 'webp'));
 
             set_alert('success', translate('the_configuration_has_been_updated'));
             $this->session->set_flashdata('active', 3);

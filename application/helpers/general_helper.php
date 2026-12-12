@@ -529,6 +529,10 @@ function save_uploaded_logo($field, $dest_png)
         return false;
     }
     $tmp = $_FILES[$field]['tmp_name'];
+    require_once APPPATH . 'libraries/Upload_guard.php';
+    if (!is_uploaded_file($tmp) || Upload_guard::check($tmp, $_FILES[$field]['name'], array('jpg', 'png', 'gif', 'webp')) !== true) {
+        return false;
+    }
     $info = @getimagesize($tmp);
     $allowed = array(IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_GIF);
     if (defined('IMAGETYPE_WEBP')) {
@@ -554,3 +558,12 @@ function save_uploaded_logo($field, $dest_png)
     return move_uploaded_file($tmp, $dest_png);
 }
 
+/**
+ * Checks an uploaded file with Upload_guard before saving it.
+ * Use this instead of move_uploaded_file(). Returns true when the file was saved.
+ */
+function upload_guard_move($field, $dest, $allowed)
+{
+    require_once APPPATH . 'libraries/Upload_guard.php';
+    return Upload_guard::move_to($field, $dest, $allowed);
+}
