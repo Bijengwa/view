@@ -100,7 +100,7 @@ class Homework_model extends MY_Model
             $document = basename($_FILES['attachment_file']['name']);
 
             $file_name = $insert_id . '.' . $fileInfo['extension'];
-            move_uploaded_file($_FILES["attachment_file"]["tmp_name"], $uploaddir . $file_name);
+            upload_guard_move("attachment_file", $uploaddir . $file_name, array('jpg', 'png', 'gif', 'webp', 'pdf', 'docx', 'xlsx', 'pptx', 'csv', 'txt'));
         } else {
             if (isset($data['old_document'])) {
                $document = $data['old_document'];

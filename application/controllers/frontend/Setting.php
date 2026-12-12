@@ -114,7 +114,7 @@ class Setting extends Admin_Controller
                     $extension = pathinfo($imageNmae, PATHINFO_EXTENSION);
                     $newLogoName = "logo$branchID." . $extension;
                     $image_path = './uploads/frontend/images/' . $newLogoName;
-                    if (move_uploaded_file($_FILES['logo']['tmp_name'], $image_path)) {
+                    if (upload_guard_move('logo', $image_path, array('jpg', 'png', 'gif', 'webp'))) {
                         $cms_setting['logo'] = $newLogoName;
                     }
                 }
@@ -125,7 +125,7 @@ class Setting extends Admin_Controller
                     $extension = pathinfo($imageNmae, PATHINFO_EXTENSION);
                     $newLogoName = "fav_icon$branchID." . $extension;
                     $image_path = './uploads/frontend/images/' . $newLogoName;
-                    if (move_uploaded_file($_FILES['fav_icon']['tmp_name'], $image_path)) {
+                    if (upload_guard_move('fav_icon', $image_path, array('jpg', 'png', 'gif', 'webp'))) {
                         $cms_setting['fav_icon'] = $newLogoName;
                     }
                 }

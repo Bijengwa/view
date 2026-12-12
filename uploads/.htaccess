@@ -1,0 +1,41 @@
+# Uploaded files are data, never programs.
+# This file stops the web server from running anything in uploads/,
+# even if a harmful file got past the checks in Upload_guard.php.
+
+Options -Indexes -ExecCGI
+
+# Never run PHP here.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht .phps .cgi .pl .py .sh .shtml
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .pht .phps
+SetHandler default-handler
+
+# Refuse to serve script and web-page files at all.
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|phps|pgif|inc|cgi|pl|py|rb|sh|bash|asp|aspx|jsp|jspx|shtml|html?|xhtml|svgz?|js|mjs|swf|hta|exe|dll|bat|cmd|ps1|vbs|htaccess|htpasswd|ini|user)(\.|$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # Browsers must not guess the type of a file.
+    Header always set X-Content-Type-Options "nosniff"
+    # If a file is ever opened as a page, it cannot run scripts.
+    Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; sandbox"
+    # Documents download instead of opening inside the site.
+    <FilesMatch "(?i)\.(pdf|docx|xlsx|pptx|doc|xls|ppt|csv|txt|zip|rtf)$">
+        Header always set Content-Disposition "attachment"
+    </FilesMatch>
+</IfModule>
